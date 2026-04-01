@@ -44,28 +44,39 @@ In your `Info.plist`, add `NSHandsTrackingUsageDescription`.
 
 ### 3. Define a policy
 
+Create a `policy.json` file in your app bundle (or export one from the GUI Policy Builder):
+
+```json
+{
+  "version": "1.0",
+  "gestures": [
+    {
+      "tag": "pinch",
+      "hand": "right",
+      "conditions": [
+        {
+          "type": "finger_shape",
+          "finger": "index",
+          "metric": "pinch",
+          "target": 0.8,
+          "upperTolerance": 0.15,
+          "lowerTolerance": 0.3
+        }
+      ],
+      "temporal": { "sustain_ms": 80, "cooldown_ms": 300 }
+    }
+  ]
+}
+```
+
+Load it in Swift:
+
 ```swift
 import HandTool4VP
 
-let policy = Policy(
-    version: "1.0",
-    gestures: [
-        GestureDefinition(
-            tag: "pinch",
-            hand: .right,
-            conditions: [
-                Condition.fingerShape(
-                    finger: .index,
-                    metric: .pinch,
-                    target: 0.8,
-                    upperTolerance: 0.15,
-                    lowerTolerance: 0.3
-                )
-            ],
-            temporal: TemporalConfig(sustainMs: 80, cooldownMs: 300)
-        )
-    ]
-)
+let url    = Bundle.main.url(forResource: "policy", withExtension: "json")!
+let data   = try Data(contentsOf: url)
+let policy = try JSONDecoder().decode(Policy.self, from: data)
 ```
 
 ### 4. Start tracking

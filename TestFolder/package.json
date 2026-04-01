@@ -1,0 +1,19 @@
+{
+  "name": "@handtool4vp/test",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite"
+  },
+  "dependencies": {
+    "@handtool4vp/core": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "@types/webxr": "^0.5.20",
+    "@vitejs/plugin-basic-ssl": "^1.1.0",
+    "typescript": "^5.4.5",
+    "vite": "^5.3.1"
+  }
+}

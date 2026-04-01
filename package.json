@@ -1,0 +1,20 @@
+{
+  "name": "handtool4vp",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "core/ts",
+    "gui",
+    "TestFolder",
+    "example/WebXRExample"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "dev:gui": "npm run dev --workspace=gui",
+    "dev:test": "npm run dev --workspace=@handtool4vp/test",
+    "dev:example": "npm run dev --workspace=@handtool4vp/example-webxr"
+  },
+  "devDependencies": {
+    "@types/three": "^0.183.1"
+  }
+}

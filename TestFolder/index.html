@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HandTool4VP — WebXR Test</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0f0f0f; color: #fff; }
+
+    #app {
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; min-height: 100vh; gap: 28px; padding: 32px;
+      text-align: center;
+    }
+    h1 { font-size: 20px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+    .subtitle { font-size: 13px; color: #666; margin: 0; }
+
+    #policy-text {
+      width: 340px; height: 160px; background: #1a1a1a; border: 1px solid #2a2a2a;
+      border-radius: 10px; color: #ccc; font-size: 12px; font-family: monospace;
+      padding: 12px; resize: none; outline: none; line-height: 1.5;
+    }
+    #policy-text:focus { border-color: #444; }
+
+    .bottom-row { display: flex; align-items: center; gap: 12px; }
+    #load-policy {
+      padding: 7px 16px; background: #1a1a1a; border: 1px solid #2a2a2a;
+      border-radius: 8px; cursor: pointer; font-size: 13px; color: #ccc;
+    }
+    #load-policy:hover { border-color: #444; }
+
+    #status { font-size: 13px; color: #555; }
+    #status.ok  { color: #22c55e; }
+    #status.err { color: #ef4444; }
+
+    #enter-xr {
+      padding: 14px 40px; background: #2563eb; color: #fff; border: none;
+      border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer;
+      letter-spacing: -0.01em;
+    }
+    #enter-xr:hover:not(:disabled) { background: #1d4ed8; }
+    #enter-xr:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    #debug-log {
+      width: 340px; min-height: 60px; background: #111; border: 1px solid #222;
+      border-radius: 8px; padding: 10px 12px; font-size: 11px; font-family: monospace;
+      color: #6ee7b7; white-space: pre-wrap; word-break: break-all;
+      text-align: left; margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div>
+      <h1>HandTool4VP</h1>
+      <p class="subtitle">WebXR Gesture Test</p>
+    </div>
+
+    <textarea id="policy-text" placeholder="Paste your policy.json here…" spellcheck="false"></textarea>
+    <div class="bottom-row">
+      <span id="status">No policy loaded</span>
+      <button id="load-policy">Load Policy</button>
+    </div>
+
+    <button id="enter-xr" disabled>Enter XR</button>
+
+    <pre id="debug-log"></pre>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

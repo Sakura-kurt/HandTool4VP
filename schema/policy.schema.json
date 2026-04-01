@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://handtool4vp/schema/policy.schema.json",
+  "title": "Policy",
+  "description": "Hand gesture recognition policy definition",
+  "type": "object",
+  "required": ["version", "gestures"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "string" },
+    "gestures": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/GestureDefinition" }
+    }
+  },
+  "definitions": {
+    "JointName": {
+      "type": "string",
+      "enum": [
+        "wrist",
+        "thumbMetacarpal", "thumbProximal", "thumbDistal", "thumbTip",
+        "indexMetacarpal", "indexProximal", "indexIntermediate", "indexDistal", "indexTip",
+        "middleMetacarpal", "middleProximal", "middleIntermediate", "middleDistal", "middleTip",
+        "ringMetacarpal", "ringProximal", "ringIntermediate", "ringDistal", "ringTip",
+        "littleMetacarpal", "littleProximal", "littleIntermediate", "littleDistal", "littleTip"
+      ]
+    },
+    "FingerName": {
+      "type": "string",
+      "enum": ["thumb", "index", "middle", "ring", "little"]
+    },
+    "FingerMetric": {
+      "type": "string",
+      "enum": ["fullCurl", "baseCurl", "tipCurl", "pinch", "spread"],
+      "description": "fullCurl=PIP angle, baseCurl=MCP angle, tipCurl=DIP angle, pinch=thumb-finger proximity (0-1), spread=finger splay (0-1)"
+    },
+    "ConditionFingerShape": {
+      "type": "object",
+      "required": ["type", "finger", "metric", "target", "upperTolerance", "lowerTolerance"],
+      "additionalProperties": false,
+      "properties": {
+        "type":           { "type": "string", "const": "finger_shape" },
+        "finger":         { "$ref": "#/definitions/FingerName" },
+        "metric":         { "$ref": "#/definitions/FingerMetric" },
+        "target":         { "type": "number", "minimum": 0, "maximum": 1, "description": "Ideal value (0-1)" },
+        "upperTolerance": { "type": "number", "minimum": 0, "description": "Deviation above target that still scores 1.0" },
+        "lowerTolerance": { "type": "number", "minimum": 0, "description": "Deviation below target that still scores 1.0" },
+        "buffer":         { "type": "number", "minimum": 0, "description": "Soft transition zone outside tolerance (default 0.1)" }
+      }
+    },
+    "ConditionDistance": {
+      "type": "object",
+      "required": ["type", "joint_a", "joint_b", "target", "upperTolerance", "lowerTolerance"],
+      "additionalProperties": false,
+      "properties": {
+        "type":           { "type": "string", "const": "distance" },
+        "joint_a":        { "$ref": "#/definitions/JointName" },
+        "joint_b":        { "$ref": "#/definitions/JointName" },
+        "target":         { "type": "number", "minimum": 0, "description": "Ideal distance in meters" },
+        "upperTolerance": { "type": "number", "minimum": 0 },
+        "lowerTolerance": { "type": "number", "minimum": 0 },
+        "buffer":         { "type": "number", "minimum": 0, "description": "Soft transition zone (default 0.01)" }
+      }
+    },
+    "ConditionPalmFacing": {
+      "type": "object",
+      "required": ["type", "direction"],
+      "additionalProperties": false,
+      "properties": {
+        "type":      { "type": "string", "const": "palm_facing" },
+        "direction": { "type": "string", "enum": ["up", "down", "camera", "away"] }
+      }
+    },
+    "Condition": {
+      "oneOf": [
+        { "$ref": "#/definitions/ConditionFingerShape" },
+        { "$ref": "#/definitions/ConditionDistance" },
+        { "$ref": "#/definitions/ConditionPalmFacing" }
+      ]
+    },
+    "TemporalConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sustain_ms":  { "type": "number", "minimum": 0 },
+        "cooldown_ms": { "type": "number", "minimum": 0 }
+      }
+    },
+    "GestureDefinition": {
+      "type": "object",
+      "required": ["tag", "hand", "conditions"],
+      "additionalProperties": false,
+      "properties": {
+        "tag":        { "type": "string", "minLength": 1 },
+        "hand":       { "type": "string", "enum": ["left", "right", "any", "both"] },
+        "conditions": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/Condition" } },
+        "temporal":   { "$ref": "#/definitions/TemporalConfig" }
+      }
+    }
+  }
+}
